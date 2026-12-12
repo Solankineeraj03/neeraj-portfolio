@@ -51,6 +51,7 @@ const projects: Project[] = [
 ];
 
 export default function Projects() {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return (
     <section id="projects" className="section">
       <h2 className="h2">Featured Projects</h2>
@@ -65,7 +66,7 @@ export default function Projects() {
               {/* image */}
               <div className="relative aspect-[16/9]">
                 <Image
-                  src={p.image}
+                  src={basePath + p.image}
                   alt={p.alt}
                   fill
                   sizes="(min-width: 768px) 33vw, 100vw"

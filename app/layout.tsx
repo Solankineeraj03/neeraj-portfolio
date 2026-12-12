@@ -4,25 +4,27 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
+const siteUrl = new URL("https://solankineeraj03.github.io/neeraj-portfolio/");
+const portrait = new URL("me.png", siteUrl).href;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://neerajsolanki.vercel.app"),
+  metadataBase: siteUrl,
   title: {
     default: "Neeraj Solanki — Portfolio",
     template: "%s • Neeraj Solanki",
   },
   description: "Machine Learning Engineer • Applied ML & Edge AI",
-  alternates: { canonical: "/" },
+  alternates: { canonical: siteUrl },
   openGraph: {
-    url: "https://neerajsolanki.vercel.app/",
+    url: siteUrl,
     siteName: "Neeraj Solanki",
     title: "Neeraj Solanki — Portfolio",
     description: "Machine Learning Engineer • Applied ML & Edge AI",
-    images: ["/me.png"], // swap to "/og.png" later if you add one
+    images: [portrait],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/me.png"],
+    images: [portrait],
   },
 };
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 export default function Hero() {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return (
     <section id="top" className="relative overflow-hidden">
       {/* bright gradient */}
@@ -14,7 +15,7 @@ export default function Hero() {
           {/* avatar (use /public/me.png) */}
           <div className="mx-auto">
             <div className="relative w-[260px] h-[260px] md:w-[300px] md:h-[300px] rounded-full ring-4 ring-white/70 shadow-2xl overflow-hidden">
-              <Image src="/me.png" alt="Neeraj Solanki" fill className="object-cover" priority />
+              <Image src={`${basePath}/me.png`} alt="Neeraj Solanki" fill className="object-cover" priority />
             </div>
           </div>
 
@@ -34,7 +35,7 @@ export default function Hero() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
-  <a href="/resume.pdf" target="_blank" className="btn-primary btn-focus">
+  <a href={`${basePath}/resume.pdf`} target="_blank" className="btn-primary btn-focus">
     Resume
   </a>
   <a href="#projects" className="btn-primary btn-focus">
