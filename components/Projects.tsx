@@ -5,11 +5,22 @@ type Project = {
   blurb: string;
   tags: string[];
   link: string;
+  demo?: string;
   image: string;   // /projects/...
   alt: string;
 };
 
 const projects: Project[] = [
+  {
+    title: "DragonBoard RF Lab",
+    blurb:
+      "An on-device RF assistant that ranks simulated PA loads against an output-power target and explains the choice with Qwen on a DragonBoard 410c.",
+    tags: ["Edge AI", "RF Load-Pull", "Qwen"],
+    link: "https://github.com/Solankineeraj03/dragonboard-rf-lab",
+    demo: "https://solankineeraj03.github.io/dragonboard-rf-lab/",
+    image: "/projects/dragonboard-rf-lab.png",
+    alt: "RF bench chat showing the selected load, efficiency, and output power",
+  },
   {
     title: "ChurnGuard — SaaS Churn Prediction",
     blurb:
@@ -46,42 +57,48 @@ export default function Projects() {
 
       <div className="mt-8 grid md:grid-cols-3 gap-6">
         {projects.map((p) => (
-          <a
+          <article
             key={p.title}
-            href={p.link}
-            target="_blank"
-            rel="noreferrer"
             className="card p-0 hover:ring-1 hover:ring-brand/50 transition block overflow-hidden"
           >
-            {/* image */}
-            <div className="relative aspect-[16/9]">
-              <Image
-                src={p.image}
-                alt={p.alt}
-                fill
-                sizes="(min-width: 768px) 33vw, 100vw"
-                className="object-cover"
-                priority={false}
-              />
-              <div className="absolute inset-0 ring-1 ring-white/5 rounded-2xl pointer-events-none" />
-            </div>
-
-            {/* text */}
-            <div className="p-6">
-              <h3 className="text-lg font-semibold">{p.title}</h3>
-              <p className="p mt-2">{p.blurb}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {p.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="px-2 py-1 text-xs rounded-md bg-white/10"
-                  >
-                    {t}
-                  </span>
-                ))}
+            <a href={p.link} target="_blank" rel="noreferrer" className="block">
+              {/* image */}
+              <div className="relative aspect-[16/9]">
+                <Image
+                  src={p.image}
+                  alt={p.alt}
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-cover"
+                  priority={false}
+                />
+                <div className="absolute inset-0 ring-1 ring-white/5 rounded-2xl pointer-events-none" />
               </div>
-            </div>
-          </a>
+
+              {/* text */}
+              <div className="p-6">
+                <h3 className="text-lg font-semibold">{p.title}</h3>
+                <p className="p mt-2">{p.blurb}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {p.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="px-2 py-1 text-xs rounded-md bg-white/10"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </a>
+            {p.demo && (
+              <div className="px-6 pb-6">
+                <a href={p.demo} className="underline underline-offset-4" target="_blank" rel="noreferrer">
+                  Try the recorded chat ↗
+                </a>
+              </div>
+            )}
+          </article>
         ))}
       </div>
 
