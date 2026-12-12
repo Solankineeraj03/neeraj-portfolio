@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://solankineeraj03.github.io/neeraj-portfolio/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "destination": "https://solankineeraj03.github.io/neeraj-portfolio/:path*",
       "permanent": false
